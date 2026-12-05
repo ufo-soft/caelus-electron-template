@@ -21,6 +21,7 @@ src/main/main.ts         Electron main: the registry with the real handlers, IPC
 src/main/config.ts       Where the config file is. Pure, and tested beside itself.
 src/main/preload.cts     The bridge: window.bridge.send and window.bridge.config.
 src/renderer/registry.ts The page's registry (forwarders to main, plus UI commands), keybindings, config state.
+src/renderer/settings.ts The app's own settings, parsed from the config text.
 src/renderer/App.vue     The page.
 ```
 
@@ -50,5 +51,5 @@ theme = "dark" # system, light or dark
 
 `[bindings]` is caelus's [user keymap](https://caelus.ufosoft.dev/guide/keybindings), a patch over
 `DEFAULTS` in `registry.ts`. Every other key is the app's own: add it to `Settings` and
-`settingsOf` there. The file is read at launch and again on the `reloadConfig` command; a file that
+`settingsOf` in `settings.ts`. The file is read at launch and again on the `reloadConfig` command; a file that
 fails to read or parse leaves the running config as it was and shows the reason.

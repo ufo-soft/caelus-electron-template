@@ -4,10 +4,11 @@ import { FAILED, Registry, forward } from '@ufo-soft/caelus'
 import type { Outcome, Send } from '@ufo-soft/caelus'
 import { keybindings } from '@ufo-soft/caelus/keybindings'
 import type { Table } from '@ufo-soft/caelus/keybindings'
-import { parse } from 'smol-toml'
 import { shallowRef } from 'vue'
 
 import { commands } from '../commands.js'
+import { settingsOf } from './settings.js'
+import type { Settings } from './settings.js'
 
 interface ConfigFile {
   readonly path?: string
@@ -19,21 +20,6 @@ declare global {
   interface Window {
     bridge: { send: Send; config(): Promise<ConfigFile> }
   }
-}
-
-// --- settings: the app's own keys in the config file, beside caelus's [bindings] ----
-
-/** Theme name to CSS color-scheme value. */
-export const THEMES = { system: 'light dark', light: 'light', dark: 'dark' } as const
-
-export interface Settings {
-  readonly theme: keyof typeof THEMES
-}
-
-/** Settings from config text that already parsed. A missing or invalid value is its default. */
-export function settingsOf(text: string): Settings {
-  const { theme } = parse(text)
-  return { theme: typeof theme === 'string' && theme in THEMES ? (theme as Settings['theme']) : 'system' }
 }
 
 // --- commands -------------------------------------------------------------------

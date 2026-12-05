@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { watchEffect } from 'vue'
 
-import { THEMES, registry, state } from './registry.js'
+import { registry, state } from './registry.js'
+import { THEMES } from './settings.js'
 
 watchEffect(() => {
   document.documentElement.style.colorScheme = THEMES[state.value.settings.theme]
