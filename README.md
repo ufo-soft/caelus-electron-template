@@ -27,6 +27,9 @@ Every mention of the template's name in a tracked file becomes the new name, inc
 paths and environment variable below. Review the diff, then delete `scripts/rename.*` and the
 `rename` script in `package.json`.
 
+`CLAUDE.md`, `.claude/` and `docs/roadmap.md` are written to carry over as they are. Replace the
+Project section of `CLAUDE.md` with what the app is.
+
 ## Layout
 
 ```
