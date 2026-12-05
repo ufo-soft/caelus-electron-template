@@ -1,0 +1,26 @@
+{
+  "name": "caelus-electron-template",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "tsc -p tsconfig.electron.json && vite",
+    "build": "vue-tsc --noEmit && vite build && tsc -p tsconfig.electron.json",
+    "start": "npm run build && electron .",
+    "test": "tsc -p tsconfig.electron.json && node --test \"dist/**/*.test.js\""
+  },
+  "dependencies": {
+    "@ufo-soft/caelus": "^0.1.2",
+    "smol-toml": "^1.9.1",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "electron": "^45.6.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "vue-tsc": "^3.4.0"
+  }
+}
