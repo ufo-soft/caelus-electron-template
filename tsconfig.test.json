@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.electron.json",
+  "compilerOptions": { "noEmit": true },
+  "include": ["src/main/**/*.test.ts"],
+  "exclude": []
+}

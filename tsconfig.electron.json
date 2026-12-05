@@ -3,10 +3,12 @@
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "types": ["node"],
     "strict": true,
     "rootDir": "src",
     "outDir": "dist",
     "skipLibCheck": true
   },
-  "include": ["src/main", "src/commands.ts"]
+  "include": ["src/main", "src/commands.ts"],
+  "exclude": ["src/**/*.test.ts"]
 }

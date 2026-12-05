@@ -5,7 +5,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { BrowserWindow, app, ipcMain, shell } from 'electron'
 import { Registry, bind, failed, ok } from '@ufo-soft/caelus'
-import type { Args } from '@ufo-soft/caelus'
+import type { Args, Outcome } from '@ufo-soft/caelus'
 
 import { commands } from '../commands.js'
 import { configPath, defaultPath } from './config.js'
@@ -24,11 +24,19 @@ registry.register(
   }),
 )
 
-app.whenReady().then(() => {
-  // a handler that throws becomes a failed outcome here, so the renderer only ever sees outcomes
-  ipcMain.handle('caelus:invoke', (_event, name: string, args: Args) =>
-    registry.invoke(name, args).catch((error) => failed(String(error))),
-  )
+/** A handler that throws becomes a failed outcome, so the renderer only ever sees outcomes. */
+async function invoke(name: string, args: Args): Promise<Outcome> {
+  try {
+    return await registry.invoke(name, args)
+  } catch (error) {
+    return failed(String(error))
+  }
+}
+
+async function start(): Promise<void> {
+  await app.whenReady()
+
+  ipcMain.handle('caelus:invoke', (_event, name: string, args: Args) => invoke(name, args))
   // resolved on every read, so a file created after launch is found by the next reload
   ipcMain.handle('config:read', async () => {
     const path = configPath(app.getName())
@@ -42,8 +50,12 @@ app.whenReady().then(() => {
   })
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   // set by vite.config.ts in development; a built app loads the built page
-  if (process.env.VITE_DEV_URL) window.loadURL(process.env.VITE_DEV_URL)
-  else window.loadFile(join(import.meta.dirname, '../renderer/index.html'))
-})
+  if (process.env.VITE_DEV_URL) await window.loadURL(process.env.VITE_DEV_URL)
+  else await window.loadFile(join(import.meta.dirname, '../renderer/index.html'))
+}
 
 app.on('window-all-closed', () => app.quit())
+
+// Not awaited: Electron holds back the ready event until this module has finished loading, so a
+// top-level await on it never resolves.
+void start()

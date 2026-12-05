@@ -1,2 +1,6 @@
 node_modules
 dist
+
+# a global gitignore may drop .claude/*; this project tracks it (rules, skills), minus local settings
+!.claude/*
+.claude/settings.local.json
