@@ -10,4 +10,6 @@ test('a missing or invalid value is its default', () => {
   expect(settingsOf('')).toEqual({ theme: 'system' })
   expect(settingsOf('theme = "neon"')).toEqual({ theme: 'system' })
   expect(settingsOf('theme = 3')).toEqual({ theme: 'system' })
+  // an inherited property name is not a theme
+  expect(settingsOf('theme = "toString"')).toEqual({ theme: 'system' })
 })

@@ -11,5 +11,7 @@ export interface Settings {
 /** Settings from config text that already parsed. A missing or invalid value is its default. */
 export function settingsOf(text: string): Settings {
   const { theme } = parse(text)
-  return { theme: typeof theme === 'string' && theme in THEMES ? (theme as Settings['theme']) : 'system' }
+  // hasOwn, not `in`: "toString" is a property of every object and is not a theme
+  const isTheme = typeof theme === 'string' && Object.hasOwn(THEMES, theme)
+  return { theme: isTheme ? (theme as Settings['theme']) : 'system' }
 }
