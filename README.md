@@ -8,6 +8,7 @@ npm install
 npm run dev     # Vite dev server with HMR, and an Electron window on it
 npm start       # build, then open the built app
 npm test        # the pure main-process logic, on node:test
+npm run lint    # ESLint and a Prettier check; npm run format fixes the formatting
 ```
 
 A change under `src/main` needs `npm run dev` restarted. The renderer hot-reloads.
