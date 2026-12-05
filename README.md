@@ -7,7 +7,7 @@ A starting point for desktop apps: Electron, Vue, TypeScript, and
 npm install
 npm run dev     # Vite dev server with HMR, and an Electron window on it
 npm start       # build, then open the built app
-npm test        # the pure main-process logic, on node:test
+npm test        # Vitest over every *.test.ts, after type-checking the tests
 npm run lint    # ESLint and a Prettier check; npm run format fixes the formatting
 ```
 
