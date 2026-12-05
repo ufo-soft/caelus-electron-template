@@ -10,7 +10,8 @@
     "start": "npm run build && electron .",
     "test": "tsc -p tsconfig.test.json && vitest run",
     "lint": "eslint . && prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "rename": "node scripts/rename.mjs"
   },
   "dependencies": {
     "@ufo-soft/caelus": "^0.1.2",

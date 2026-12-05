@@ -13,6 +13,20 @@ npm run lint    # ESLint and a Prettier check; npm run format fixes the formatti
 
 A change under `src/main` needs `npm run dev` restarted. The renderer hot-reloads.
 
+## Starting a project from the template
+
+Create the new repository from this one, clone it, then:
+
+```sh
+npm install
+npm run rename             # takes the name from the repository
+npm run rename -- my-app   # or names it explicitly
+```
+
+Every mention of the template's name in a tracked file becomes the new name, including the config
+paths and environment variable below. Review the diff, then delete `scripts/rename.*` and the
+`rename` script in `package.json`.
+
 ## Layout
 
 ```
